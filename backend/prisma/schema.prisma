@@ -1,0 +1,214 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                     String          @id @default(uuid())
+  email                  String?         @unique
+  phone                  String?
+  passwordHash           String
+  countryCode            String          @db.Char(2)
+  language               String
+  walletAddress          String?         @unique
+  walletEncryptedPrivate String?
+  coinsBalance           Int             @default(100)
+  cryptoBalance          Decimal         @default(0) @db.Decimal(18, 8)
+  subscriptionTier       String          @default("free")
+  subscriptionExpires    DateTime?
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+  watchHistory           WatchHistory[]
+  unlockedEpisodes       UnlockedEpisode[]
+  transactions           Transaction[]
+  sessions               UserSession[]
+  favorites              UserFavorite[]
+  referralCode           ReferralCode?
+  referralsSent          Referral[]      @relation("referrer")
+  referralsReceived      Referral?       @relation("referred")
+
+  @@map("users")
+}
+
+model Series {
+  id                 String               @id @default(uuid())
+  thumbnailUrl       String
+  productionCountry  String?
+  totalEpisodes      Int
+  isFeatured         Boolean              @default(false)
+  views              Int                  @default(0)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  translations       SeriesTranslation[]
+  episodes           Episode[]
+  favorites          UserFavorite[]
+
+  @@map("series")
+}
+
+model SeriesTranslation {
+  seriesId    String
+  language    String
+  title       String
+  description String?
+  genre       String?
+  series      Series @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+
+  @@id([seriesId, language])
+  @@map("series_translations")
+}
+
+model Episode {
+  id             String               @id @default(uuid())
+  seriesId       String
+  episodeNumber  Int
+  videoUrl       String
+  thetaVideoId   String?              @unique
+  durationSecs   Int
+  coinCost       Int                  @default(30)
+  isFree         Boolean              @default(false)
+  views          Int                  @default(0)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  series         Series               @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  translations   EpisodeTranslation[]
+  watchHistory   WatchHistory[]
+  unlockedBy     UnlockedEpisode[]
+
+  @@map("episodes")
+}
+
+model EpisodeTranslation {
+  episodeId   String
+  language    String
+  title       String?
+  subtitleUrl String?
+  episode     Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@id([episodeId, language])
+  @@map("episode_translations")
+}
+
+model WatchHistory {
+  id           String   @id @default(uuid())
+  userId       String
+  episodeId    String
+  watchSeconds Int
+  cryptoEarned Decimal  @default(0) @db.Decimal(18, 8)
+  watchedAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  episode      Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@map("watch_history")
+}
+
+model UnlockedEpisode {
+  userId     String
+  episodeId  String
+  unlockedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  episode    Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, episodeId])
+  @@map("unlocked_episodes")
+}
+
+model Transaction {
+  id          String   @id @default(uuid())
+  userId      String
+  type        String
+  amount      Decimal  @db.Decimal(18, 8)
+  currency    String
+  description String?
+  txHash      String?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+model CoinPackage {
+  id          String   @id @default(uuid())
+  countryCode String
+  coins       Int
+  priceMinor  Int
+  currency    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("coin_packages")
+}
+
+model SubscriptionPlan {
+  id             String   @id @default(uuid())
+  countryCode    String
+  name           String
+  tier           String
+  priceMinor     Int
+  currency       String
+  durationDays   Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("subscription_plans")
+}
+
+model UserSession {
+  id               String   @id @default(uuid())
+  userId           String
+  refreshTokenHash String
+  deviceId         String?
+  fingerprint      String?
+  expiresAt        DateTime
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_sessions")
+  @@index([userId])
+}
+
+model UserFavorite {
+  id        String @id @default(uuid())
+  userId    String
+  seriesId  String
+  createdAt DateTime @default(now())
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  series    Series @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, seriesId])
+  @@map("user_favorites")
+}
+
+model ReferralCode {
+  userId        String   @id
+  code          String   @unique
+  totalReferrals Int     @default(0)
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("referral_codes")
+}
+
+model Referral {
+  id          String    @id @default(uuid())
+  referrerId  String
+  referredId  String
+  status      String    @default("pending")
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+  referrer    User      @relation("referrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred    User      @relation("referred", fields: [referredId], references: [id], onDelete: Cascade)
+
+  @@unique([referredId])
+  @@map("referrals")
+}

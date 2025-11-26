@@ -1,0 +1,63 @@
+{
+  "common": {
+    "loading": "Yükleniyor...",
+    "error": "Hata",
+    "retry": "Tekrar Dene",
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "edit": "Düzenle"
+  },
+  "auth": {
+    "login": "Giriş",
+    "register": "Kayıt Ol",
+    "email": "E-posta",
+    "password": "Şifre",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "dontHaveAccount": "Hesabınız yok mu?",
+    "alreadyHaveAccount": "Zaten hesabınız var mı?",
+    "signUp": "Kayıt Ol",
+    "signIn": "Giriş Yap"
+  },
+  "home": {
+    "title": "Ana Sayfa",
+    "featured": "Öne Çıkanlar",
+    "trending": "Trend",
+    "continueWatching": "İzlemeye Devam Et"
+  },
+  "search": {
+    "title": "Ara",
+    "placeholder": "Dizi ara...",
+    "noResults": "Sonuç bulunamadı"
+  },
+  "wallet": {
+    "title": "Cüzdan",
+    "coins": "Jetonlar",
+    "crypto": "Kripto",
+    "balance": "Bakiye",
+    "transactions": "İşlemler",
+    "claim": "Talep Et",
+    "buyCoins": "Jeton Satın Al"
+  },
+  "profile": {
+    "title": "Profil",
+    "watchHistory": "İzleme Geçmişi",
+    "settings": "Ayarlar",
+    "logout": "Çıkış",
+    "referrals": "Yönlendirmeler",
+    "referralCodeCopied": "Davet kodu kopyalandı!",
+    "total": "Toplam",
+    "completed": "Tamamlandı",
+    "pending": "Beklemede"
+  },
+  "video": {
+    "earnings": "Kazanç",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "subtitles": "Altyazı",
+    "next": "Sonraki",
+    "previous": "Önceki"
+  }
+}
+

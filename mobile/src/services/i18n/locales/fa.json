@@ -1,0 +1,63 @@
+{
+  "common": {
+    "loading": "در حال بارگذاری...",
+    "error": "خطا",
+    "retry": "تلاش مجدد",
+    "cancel": "لغو",
+    "confirm": "تایید",
+    "save": "ذخیره",
+    "delete": "حذف",
+    "edit": "ویرایش"
+  },
+  "auth": {
+    "login": "ورود",
+    "register": "ثبت نام",
+    "email": "ایمیل",
+    "password": "رمز عبور",
+    "forgotPassword": "رمز عبور را فراموش کرده‌اید؟",
+    "dontHaveAccount": "حساب کاربری ندارید؟",
+    "alreadyHaveAccount": "قبلاً ثبت نام کرده‌اید؟",
+    "signUp": "ثبت نام",
+    "signIn": "ورود"
+  },
+  "home": {
+    "title": "خانه",
+    "featured": "ویژه",
+    "trending": "محبوب",
+    "continueWatching": "ادامه تماشا"
+  },
+  "search": {
+    "title": "جستجو",
+    "placeholder": "جستجوی سریال...",
+    "noResults": "نتیجه‌ای یافت نشد"
+  },
+  "wallet": {
+    "title": "کیف پول",
+    "coins": "سکه",
+    "crypto": "ارز دیجیتال",
+    "balance": "موجودی",
+    "transactions": "تراکنش‌ها",
+    "claim": "دریافت",
+    "buyCoins": "خرید سکه"
+  },
+  "profile": {
+    "title": "پروفایل",
+    "watchHistory": "تاریخچه تماشا",
+    "settings": "تنظیمات",
+    "logout": "خروج",
+    "referrals": "دعوت‌ها",
+    "referralCodeCopied": "کد دعوت کپی شد!",
+    "total": "کل",
+    "completed": "تکمیل شده",
+    "pending": "در انتظار"
+  },
+  "video": {
+    "earnings": "درآمد",
+    "play": "پخش",
+    "pause": "توقف",
+    "subtitles": "زیرنویس",
+    "next": "بعدی",
+    "previous": "قبلی"
+  }
+}
+

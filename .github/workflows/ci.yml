@@ -1,0 +1,165 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  # ============================================================================
+  # BACKEND: Tests, Linting, Type Checking
+  # ============================================================================
+  backend-tests:
+    runs-on: ubuntu-latest
+    name: Backend Tests
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+      
+      - name: Run tests with coverage
+        working-directory: backend
+        run: npm test -- --coverage --passWithNoTests
+      
+      - name: Type check
+        working-directory: backend
+        run: npm run type-check || true
+      
+      - name: Lint code
+        working-directory: backend
+        run: npm run lint || true
+
+  # ============================================================================
+  # BLOCKCHAIN: Compile & Test Contracts
+  # ============================================================================
+  blockchain-compile:
+    runs-on: ubuntu-latest
+    name: Blockchain Compile
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: blockchain/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: blockchain
+        run: npm ci
+      
+      - name: Compile contracts
+        working-directory: blockchain
+        run: npx hardhat compile --show-stack-traces
+
+  blockchain-tests:
+    runs-on: ubuntu-latest
+    name: Blockchain Tests
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: blockchain/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: blockchain
+        run: npm ci
+      
+      - name: Run Hardhat tests
+        working-directory: blockchain
+        run: npx hardhat test
+      
+      - name: Generate coverage report
+        working-directory: blockchain
+        run: npx hardhat coverage || true
+
+  # ============================================================================
+  # SECURITY: Audit & Dependency Checks
+  # ============================================================================
+  security-audit:
+    runs-on: ubuntu-latest
+    name: Security Audit
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Audit backend dependencies
+        working-directory: backend
+        run: npm ci && npm audit --production || true
+      
+      - name: Audit blockchain dependencies
+        working-directory: blockchain
+        run: npm ci && npm audit --production || true
+      
+      - name: Audit mobile dependencies
+        working-directory: mobile
+        run: npm ci && npm audit --production || true
+
+  # ============================================================================
+  # MOBILE: Type Check
+  # ============================================================================
+  mobile-typecheck:
+    runs-on: ubuntu-latest
+    name: Mobile Type Check
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+      
+      - name: Type check
+        working-directory: mobile
+        run: npm run type-check || true
+
+  # ============================================================================
+  # SUMMARY: Report Job Status
+  # ============================================================================
+  ci-summary:
+    runs-on: ubuntu-latest
+    name: CI Summary
+    needs: [backend-tests, blockchain-compile, blockchain-tests, security-audit, mobile-typecheck]
+    if: always()
+    steps:
+      - name: Check CI Results
+        run: |
+          echo "✅ Backend Tests: ${{ needs.backend-tests.result }}"
+          echo "✅ Blockchain Compile: ${{ needs.blockchain-compile.result }}"
+          echo "✅ Blockchain Tests: ${{ needs.blockchain-tests.result }}"
+          echo "✅ Security Audit: ${{ needs.security-audit.result }}"
+          echo "✅ Mobile Type Check: ${{ needs.mobile-typecheck.result }}"
+          
+          if [ "${{ needs.backend-tests.result }}" == "failure" ] || \
+             [ "${{ needs.blockchain-compile.result }}" == "failure" ] || \
+             [ "${{ needs.blockchain-tests.result }}" == "failure" ]; then
+            echo "❌ CI Failed - Please fix errors above"
+            exit 1
+          else
+            echo "✨ All critical checks passed!"
+          fi

@@ -1,0 +1,63 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "التسجيل",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "dontHaveAccount": "ليس لديك حساب؟",
+    "alreadyHaveAccount": "لديك حساب بالفعل؟",
+    "signUp": "التسجيل",
+    "signIn": "تسجيل الدخول"
+  },
+  "home": {
+    "title": "الرئيسية",
+    "featured": "مميز",
+    "trending": "رائج",
+    "continueWatching": "متابعة المشاهدة"
+  },
+  "search": {
+    "title": "بحث",
+    "placeholder": "ابحث عن المسلسلات...",
+    "noResults": "لم يتم العثور على نتائج"
+  },
+  "wallet": {
+    "title": "المحفظة",
+    "coins": "العملات",
+    "crypto": "العملة المشفرة",
+    "balance": "الرصيد",
+    "transactions": "المعاملات",
+    "claim": "المطالبة",
+    "buyCoins": "شراء العملات"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "watchHistory": "سجل المشاهدة",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج",
+    "referrals": "الإحالات",
+    "referralCodeCopied": "تم نسخ رمز الإحالة!",
+    "total": "الإجمالي",
+    "completed": "مكتمل",
+    "pending": "قيد الانتظار"
+  },
+  "video": {
+    "earnings": "الأرباح",
+    "play": "تشغيل",
+    "pause": "إيقاف",
+    "subtitles": "الترجمة",
+    "next": "التالي",
+    "previous": "السابق"
+  }
+}
+

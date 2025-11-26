@@ -1,0 +1,63 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot Password?",
+    "dontHaveAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "signUp": "Sign Up",
+    "signIn": "Sign In"
+  },
+  "home": {
+    "title": "Home",
+    "featured": "Featured",
+    "trending": "Trending",
+    "continueWatching": "Continue Watching"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search series...",
+    "noResults": "No results found"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "coins": "Coins",
+    "crypto": "Crypto",
+    "balance": "Balance",
+    "transactions": "Transactions",
+    "claim": "Claim",
+    "buyCoins": "Buy Coins"
+  },
+  "profile": {
+    "title": "Profile",
+    "watchHistory": "Watch History",
+    "settings": "Settings",
+    "logout": "Logout",
+    "referrals": "Referrals",
+    "referralCodeCopied": "Referral code copied!",
+    "total": "Total",
+    "completed": "Completed",
+    "pending": "Pending"
+  },
+  "video": {
+    "earnings": "Earnings",
+    "play": "Play",
+    "pause": "Pause",
+    "subtitles": "Subtitles",
+    "next": "Next",
+    "previous": "Previous"
+  }
+}
+
